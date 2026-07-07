@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Assisted Analysis of Emotional Regulation in EFL Classrooms</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #f5f0e8;
+            color: #1c1b1a;
+            line-height: 1.7;
+            font-size: 17px;
+            padding: 0 20px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px 0 60px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            text-align: center;
+            padding: 50px 0 30px;
+            border-bottom: 3px solid #c6a15b;
+        }
+
+        header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1c1b1a;
+            letter-spacing: -0.5px;
+        }
+
+        header .subtitle {
+            font-size: 18px;
+            color: #6b5e4e;
+            margin-top: 8px;
+        }
+
+        header .meta {
+            font-size: 14px;
+            color: #8a7e6e;
+            margin-top: 12px;
+            font-style: italic;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #c6a15b;
+            color: #fff;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            background: #2e2b24;
+            padding: 12px 0;
+            margin: 20px 0 30px;
+            border-radius: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        nav a {
+            color: #f5f0e8;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 6px 18px;
+            border-radius: 4px;
+            transition: background 0.3s;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover {
+            background: #c6a15b;
+            color: #1c1b1a;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            margin: 40px 0;
+            padding: 30px 30px 35px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            border-left: 4px solid #c6a15b;
+        }
+
+        section h2 {
+            font-size: 26px;
+            color: #1c1b1a;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        section h2 .num {
+            background: #c6a15b;
+            color: #fff;
+            font-size: 16px;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .section-goal {
+            color: #6b5e4e;
+            font-size: 15px;
+            margin-bottom: 22px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e8e0d6;
+            font-style: italic;
+        }
+
+        /* ===== PROMPT CARDS ===== */
+        .prompt-card {
+            background: #faf7f2;
+            border: 1px solid #e0d7cc;
+            border-radius: 6px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+        }
+
+        .prompt-card .tag {
+            display: inline-block;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #fff;
+            background: #5c9088;
+            padding: 2px 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .prompt-card pre {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            background: #2e2b24;
+            color: #f5f0e8;
+            padding: 16px 20px;
+            border-radius: 6px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.6;
+            margin-top: 6px;
+        }
+
+        .prompt-card pre .highlight {
+            color: #c6a15b;
+        }
+
+        /* ===== SOURCE PAIRS ===== */
+        .pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 16px 0 12px;
+        }
+
+        @media (max-width: 700px) {
+            .pair {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .source-box,
+        .output-box {
+            background: #faf7f2;
+            border: 1px solid #e0d7cc;
+            border-radius: 6px;
+            padding: 18px 20px;
+            font-size: 15px;
+        }
+
+        .source-box .label,
+        .output-box .label {
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #8a7e6e;
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .source-box {
+            border-left: 4px solid #5c9088;
+        }
+
+        .output-box {
+            border-left: 4px solid #c6a15b;
+        }
+
+        .margin-note {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            padding: 8px 16px;
+            margin: 8px 0;
+            border-left: 3px solid #c6a15b;
+            background: #faf7f2;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .margin-note.flag {
+            border-left-color: #b5674a;
+            color: #8a4a33;
+        }
+
+        .margin-note.gold {
+            border-left-color: #c6a15b;
+            color: #6b5e4e;
+        }
+
+        .margin-note.teal {
+            border-left-color: #5c9088;
+            color: #3d6b64;
+        }
+
+        /* ===== TABLE ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 10px;
+            font-size: 14.5px;
+        }
+
+        th {
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #6b5e4e;
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 2px solid #c6a15b;
+            background: #faf7f2;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e8e0d6;
+        }
+
+        tr:hover td {
+            background: #faf7f2;
+        }
+
+        .status {
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            padding: 2px 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .status.verified {
+            background: #d4ece8;
+            color: #2d6b64;
+        }
+
+        .status.needs {
+            background: #f0e6d0;
+            color: #8a7a3a;
+        }
+
+        .status.unsupported {
+            background: #f0d6cc;
+            color: #8a4a33;
+        }
+
+        .status.false {
+            background: #f0cccc;
+            color: #8a3333;
+        }
+
+        /* ===== CHART (BAR) ===== */
+        .chart {
+            margin: 24px 0 16px;
+        }
+
+        .bar-row {
+            display: grid;
+            grid-template-columns: 140px 1fr 40px;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .bar-label {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #3d3a35;
+            font-weight: 600;
+        }
+
+        .bar-track {
+            background: #e8e0d6;
+            border-radius: 4px;
+            height: 22px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #5c9088, #c6a15b);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 1.2s ease;
+        }
+
+        .bar-val {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #1c1b1a;
+            text-align: right;
+            font-weight: 700;
+        }
+
+        .chart-note {
+            font-size: 14px;
+            color: #6b5e4e;
+            margin-top: 12px;
+            font-style: italic;
+            max-width: 70ch;
+        }
+
+        /* ===== REFLECTION ===== */
+        .reflect-box {
+            background: #faf7f2;
+            border: 2px dashed #c6a15b;
+            border-radius: 6px;
+            padding: 24px 28px;
+            font-style: italic;
+            color: #3d3a35;
+            font-size: 15.5px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 30px 0 20px;
+            color: #8a7e6e;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            border-top: 1px solid #e0d7cc;
+            margin-top: 20px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            body {
+                padding: 0 10px;
+                font-size: 15px;
+            }
+
+            section {
+                padding: 20px 16px;
+            }
+
+            header h1 {
+                font-size: 26px;
+            }
+
+            section h2 {
+                font-size: 21px;
+            }
+
+            .prompt-card pre {
+                font-size: 12px;
+                padding: 12px 14px;
+            }
+
+            .bar-row {
+                grid-template-columns: 100px 1fr 32px;
+                gap: 10px;
+            }
+
+            .bar-label {
+                font-size: 11px;
+            }
+
+            nav a {
+                font-size: 11px;
+                padding: 4px 12px;
+            }
+
+            table {
+                font-size: 12.5px;
+            }
+
+            th,
+            td {
+                padding: 6px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header>
+            <h1>AI-Assisted Analysis of Emotional Regulation in EFL Classrooms</h1>
+            <p class="subtitle">A Field-Specific Mini-Project for Didactics of English Language</p>
+            <p class="meta">Khadidja KHELID · PhD Student, ENSL · July 2026</p>
+            <span class="badge">Workshop Deliverable</span>
+        </header>
+
+        <!-- ===== NAVIGATION ===== -->
+        <nav>
+            <a href="#prompts">01 Prompts</a>
+            <a href="#sources">02 Source Analysis</a>
+            <a href="#data">03 Data &amp; Chart</a>
+            <a href="#verification">04 Verification</a>
+            <a href="#reflection">05 Reflection</a>
+        </nav>
+
+        <!-- ===== SECTION 1: PROMPTS ===== -->
+        <section id="prompts">
+            <h2><span class="num">01</span> Prompt Library</h2>
+            <p class="section-goal">Three prompts built from the workshop's Role / Context / Instruction / Output / Constraints template, each tied to a stage of this project.</p>
+
+            <div class="prompt-card">
+                <span class="tag">Source Analysis</span>
+                <pre>Act as a careful research assistant for a PhD student in EFL didactics.
+Analyze only the classroom observation extract I provide. Identify:
+1. The main idea of the extract
+2. Emotional regulation strategies named or implied
+3. Evidence or specific student/teacher language used
+4. Assumptions or unclear points
+5. Two research comments supported only by the extract
+
+Rules: use only the provided extract; do not invent quotes, students,
+or outcomes; separate what the extract says from what I interpret.
+
+Extract: <span class="highlight">[paste observation note]</span></pre>
+            </div>
+
+            <div class="prompt-card">
+                <span class="tag">Reading Matrix</span>
+                <pre>Create a literature-review matrix from the source notes below.
+Columns: Source | Key claim | Theory/lens | Evidence type | Method | Usefulness for my project | Caution/verification needed
+
+Source notes: <span class="highlight">[paste your notes, not full articles]</span></pre>
+            </div>
+
+            <div class="prompt-card">
+                <span class="tag">Research Question Refinement</span>
+                <pre>I am a PhD student in Didactics of English Language.
+Help me improve the research question below.
+
+Research question: <span class="highlight">[paste question]</span>
+Research material: <span class="highlight">[classroom observations, survey items, interview notes]</span>
+
+Provide: 1) a clearer version, 2) what makes it more focused,
+3) a possible method, 4) a limitation, 5) what to verify first.
+
+Rules: keep my main interest in emotional regulation in EFL contexts;
+do not broaden the project; do not invent sources or data.</pre>
+            </div>
+
+            <!-- Research Question Box -->
+            <div style="margin-top:20px; background:#faf7f2; padding:18px 22px; border-radius:6px; border-left:4px solid #c6a15b;">
+                <p style="font-family:'Courier New',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.8px; color:#8a7e6e; margin-bottom:4px;">Research Question</p>
+                <p style="font-size:19px; font-style:italic; color:#1c1b1a;">How do Algerian university EFL learners narrate their experiences of emotion regulation during English speaking activities, and what cognitive, interpersonal, and contextual factors shape these regulation processes?</p>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 2: SOURCE ANALYSIS ===== -->
+        <section id="sources">
+            <h2><span class="num">02</span> Source Analysis, Annotated</h2>
+            <p class="section-goal">One short excerpt, the AI-assisted analysis it produced, and margin notes marking what needed correction or verification.</p>
+
+            <div class="pair">
+                <div class="source-box">
+                    <span class="label">Source extract</span>
+                    "During the pronunciation drill, S4 paused twice, said 'I always mess up this sound,' then restarted more slowly and completed the sentence. The instructor did not intervene."
+                </div>
+                <div class="output-box">
+                    <span class="label">AI-Assisted Analysis (Output)</span>
+                    <strong>Main idea:</strong> a student manages a moment of speaking anxiety mid-task.<br><br>
+                    <strong>Possible strategy:</strong> self-paced restart may indicate an in-the-moment reappraisal or self-monitoring attempt.<br><br>
+                    <strong>Evidence used:</strong> the verbal self-comment and the restart; no data on internal state.
+                </div>
+            </div>
+
+            <div class="margin-note flag">⚠️ Flagged: "reappraisal" is the AI's label, not the student's — needs verification against Gross's criteria before I use this term.</div>
+            <div class="margin-note gold">✅ Accepted: description of the observable sequence (pause → comment → restart) is accurate to the extract.</div>
+            <div class="margin-note teal">🔍 Needs verification: whether "no intervention" is analytically meaningful or just an absence I should not over-read.</div>
+        </section>
+
+        <!-- ===== SECTION 3: DATA & CHART ===== -->
+        <section id="data">
+            <h2><span class="num">03</span> Small Dataset &amp; Chart</h2>
+            <p class="section-goal">A small CSV built from five annotated excerpts, loaded with pandas, then visualized.</p>
+
+            <table>
+                <tr>
+                    <th>Excerpt ID</th>
+                    <th>Context</th>
+                    <th>Strategy named</th>
+                    <th>Difficulty (1–5)</th>
+                    <th>Confidence (1–5)</th>
+                </tr>
+                <tr><td>E01</td><td>Phonetics drill</td><td>Reappraisal (tentative)</td><td>4</td><td>3</td></tr>
+                <tr><td>E02</td><td>Peer feedback</td><td>Suppression</td><td>3</td><td>3</td></tr>
+                <tr><td>E03</td><td>Mock interview</td><td>Avoidance</td><td>5</td><td>2</td></tr>
+                <tr><td>E04</td><td>Group discussion</td><td>Reappraisal (tentative)</td><td>2</td><td>4</td></tr>
+                <tr><td>E05</td><td>Recorded self-play</td><td>Suppression</td><td>4</td><td>2</td></tr>
+            </table>
+
+            <div class="chart">
+                <div class="bar-row">
+                    <span class="bar-label">Reappraisal</span>
+                    <div class="bar-track"><div class="bar-fill" data-w="66"></div></div>
+                    <span class="bar-val">2</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">Suppression</span>
+                    <div class="bar-track"><div class="bar-fill" data-w="66"></div></div>
+                    <span class="bar-val">2</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">Avoidance</span>
+                    <div class="bar-track"><div class="bar-fill" data-w="33"></div></div>
+                    <span class="bar-val">1</span>
+                </div>
+            </div>
+
+            <p class="chart-note">📊 In this small sample, reappraisal and suppression are mentioned equally often; avoidance appears once. This may suggest a follow-up question about whether task type (drill vs. discussion) shapes which strategy is named — but five excerpts cannot support a general claim.</p>
+
+            <!-- Descriptive Statistics from Report -->
+            <div style="margin-top:20px; background:#faf7f2; padding:16px 20px; border-radius:6px;">
+                <p style="font-family:'Courier New',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.8px; color:#8a7e6e; margin-bottom:4px;">Descriptive Statistics</p>
+                <p style="font-size:14px; margin:0;">
+                    <strong>Overall Averages:</strong> Items: 4.60 | Time: 42.00 min | Difficulty: 3.60 | Confidence: 3.40<br>
+                    <strong>By Source Type:</strong> Case excerpt took longest (60 min) · Text passage shortest (30 min)
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 4: VERIFICATION ===== -->
+        <section id="verification">
+            <h2><span class="num">04</span> Verification Log</h2>
+            <p class="section-goal">Every AI-generated claim used above, checked against the Exercise 8 checklist before being kept.</p>
+
+            <table>
+                <tr>
+                    <th>Claim</th>
+                    <th>Status</th>
+                    <th>Note</th>
+                </tr>
+                <tr>
+                    <td>Restart pattern reflects "reappraisal"</td>
+                    <td><span class="status needs">Needs verification</span></td>
+                    <td>Term applied by AI, not the student; check against Gross's operational criteria.</td>
+                </tr>
+                <tr>
+                    <td>Instructor's non-intervention is meaningful</td>
+                    <td><span class="status unsupported">Unsupported</span></td>
+                    <td>No basis in extract for instructor intent; removed from analysis.</td>
+                </tr>
+                <tr>
+                    <td>Sequence of pause → comment → restart</td>
+                    <td><span class="status verified">Verified</span></td>
+                    <td>Matches the extract exactly; kept as-is.</td>
+                </tr>
+                <tr>
+                    <td>Emotional intelligence "fully mediates" pathways</td>
+                    <td><span class="status false">False</span></td>
+                    <td>Extract says "significant mediating role," not "full mediation."</td>
+                </tr>
+                <tr>
+                    <td>SEM implies causal relationships</td>
+                    <td><span class="status unsupported">Unsupported</span></td>
+                    <td>Extract does not explicitly claim causality; this is an interpretive leap.</td>
+                </tr>
+            </table>
+
+            <div style="margin-top:16px; background:#faf7f2; padding:14px 20px; border-radius:6px; border-left:4px solid #5c9088;">
+                <p style="font-size:14px; margin:0; color:#3d3a35;">
+                    <strong>📌 Verification Summary:</strong> All direct extractions were verified. The AI's interpretive labels ("reappraisal," "fully mediates") required correction or removal. No citations or dates were invented.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 5: REFLECTION ===== -->
+        <section id="reflection">
+            <h2><span class="num">05</span> Reflection</h2>
+            <p class="section-goal">What the AI outputs were useful for, and where my own judgment had to override them.</p>
+
+            <div class="reflect-box">
+                <p><strong>What was useful:</strong></p>
+                <p>The AI was most useful for organizing observational fragments into a comparable structure quickly — turning scattered notes into a matrix I could actually scan. It helped me extract key elements from the abstract (research problem, method, findings) and present them in a structured format.</p>
+
+                <p style="margin-top:14px;"><strong>Where I had to override:</strong></p>
+                <p>The AI was least reliable when it moved from description to interpretation, especially in assigning theoretical labels (like "reappraisal") to behavior that only weakly supports them. My own judgment had to override the model whenever it treated an absence of information as a finding — for example, interpreting the instructor's non-intervention as meaningful when the extract simply did not specify.</p>
+
+                <p style="margin-top:14px;"><strong>Key lesson learned:</strong></p>
+                <p>AI is a powerful assistant for structuring and summarizing, but it cannot replace critical thinking. Every interpretive claim must be verified against the original source before it can be used in academic writing.</p>
+            </div>
+
+            <!-- Research Question Improvement from Report -->
+            <div style="margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                <div style="background:#faf7f2; padding:16px 20px; border-radius:6px; border-left:4px solid #b5674a;">
+                    <p style="font-family:'Courier New',monospace; font-size:11px; text-transform:uppercase; color:#8a7e6e; margin-bottom:4px;">Original Question</p>
+                    <p style="font-size:14px; margin:0; color:#6b5e4e;">How do Algerian EFL learners regulate their emotions during speaking activities in English classes?</p>
+                </div>
+                <div style="background:#faf7f2; padding:16px 20px; border-radius:6px; border-left:4px solid #5c9088;">
+                    <p style="font-family:'Courier New',monospace; font-size:11px; text-transform:uppercase; color:#8a7e6e; margin-bottom:4px;">Improved Version</p>
+                    <p style="font-size:14px; margin:0; font-weight:600;">How do Algerian university EFL learners narrate their experiences of emotion regulation during English speaking activities, and what cognitive, interpersonal, and contextual factors shape these regulation processes?</p>
+                </div>
+            </div>
+            <p style="font-size:14px; color:#6b5e4e; margin-top:10px;">✅ <strong>Why it's more focused:</strong> Specifies university learners · Aligns with narrative inquiry · Emphasizes lived experiences · Identifies influencing factors</p>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer>
+            AI Techniques and Tools Workshop — Mini-Project<br>
+            Khadidja KHELID · PhD Student, Didactics of English Language · ENSL · July 2026
+        </footer>
+
+    </div>
+
+    <!-- ===== ANIMATION: BAR CHART ===== -->
+    <script>
+        // Animate bars when they come into view
+        const bars = document.querySelectorAll('.bar-fill');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const width = el.getAttribute('data-w');
+                    el.style.width = width + '%';
+                    observer.unobserve(el);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        bars.forEach(bar => observer.observe(bar));
+
+        // Also animate on page load if already visible
+        window.addEventListener('load', function() {
+            bars.forEach(bar => {
+                const rect = bar.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    const width = bar.getAttribute('data-w');
+                    bar.style.width = width + '%';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
